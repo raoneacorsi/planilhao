@@ -47,3 +47,9 @@ Google Sheets, compartilhamento e importação específica do Excel original nã
 
 ## GitHub Pages
 Extraia o ZIP e envie todos os arquivos diretamente à raiz do repositório (sem uma pasta intermediária). Em Settings > Pages, selecione Deploy from a branch, main, / (root). Não envie backups pessoais ao repositório.
+
+## Exportação modelo Excel (v1.0.1)
+Em Backup > Planilha modelo Excel, exporte um relatório inspirado no Modelo.xlsx: NOME, INVEST, competências em colunas, cotações no topo, pessoas agrupadas, subtotais e total geral por fórmulas. Bens excluídos continuam visíveis, mas não entram nas fórmulas. Valores em BRL. Como o app guarda competência mensal, cabeçalhos usam mês/ano, não dias específicos. Cotações divergentes no mesmo mês aparecem como Variável. O relatório não é backup nem importador; use Planilha XLSX (backup) para restaurar. A linha de aportes da planilha original não é exportada porque esta versão não registra aportes reais. 
+
+## v1.0.2 — Importação do modelo original
+Em Dados e backup, selecione Modelo.xlsx e confirme a substituição. Exporte um backup antes. Saldos são importados em BRL, sem reconversão; dias são reduzidos à competência mensal. A cotação histórica e a linha de economia mensal são preservadas nos backups e no relatório, mas não têm edição própria. A inclusão nos totais usa a primeira fórmula SUM com intervalo de cada pessoa; confira bens excluídos, pois o aplicativo usa uma regra global. A planilha original contém fórmulas diferentes em alguns meses. Não publique o arquivo patrimonial no GitHub. Testes de navegador continuam pendentes.
