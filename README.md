@@ -3,7 +3,7 @@
 Controle patrimonial pessoal, em português. HTML, CSS e JavaScript puro, sem cadastro, servidor de aplicação ou bibliotecas externas. Não contém dados reais.
 
 ## Executar no VS Code
-1. Extraia o ZIP e abra a pasta Planilhao no VS Code.
+1. Extraia o ZIP e abra a pasta extraída no VS Code.
 2. Instale a extensão Live Server se necessário.
 3. Clique com o botão direito em index.html e escolha Open with Live Server.
 4. Use sempre o mesmo endereço e porta: IndexedDB é isolado por origem. Não abra por file://.
@@ -27,20 +27,23 @@ Câmbio: Frankfurter v1, https://frankfurter.dev/v1/ (taxas de referência de di
 
 ## Testes
 Com Node.js instalado: `npm test` (sem dependências). Testes financeiros: juros, aportes, prazo, inflação, retirada, renda, taxa, exclusão e validação.
-Teste navegador opcional: execute `npm install --no-save playwright`, `npx playwright install chromium`, inicie servidor na porta 8765 (por exemplo `python -m http.server 8765`) e execute `node tests/browser.cjs`. O script cria um arquivo XLSX de teste.
+Teste navegador opcional: execute `npm install --no-save playwright`, `npx playwright install chromium`, inicie servidor na porta 8765 (por exemplo `python -m http.server 8765`) e execute `node browser.cjs`. O script cria um arquivo XLSX de teste.
 Validação nesta entrega: 12 testes financeiros aprovados; sintaxe JS verificada; XLSX gerado lido com openpyxl, incluindo totais. O Chromium deste ambiente não tinha binário funcional, portanto o E2E, funcionamento offline no navegador e importação interativa ainda precisam ser executados localmente. APIs externas não foram testadas ao vivo devido à restrição de rede.
 
 ## Organização
 - index.html: estrutura
-- css/style.css: interface responsiva
-- js/app.js: telas, eventos e fluxos
-- js/calc.js: funções financeiras puras
-- js/storage.js: IndexedDB
-- js/api.js: serviços externos
-- js/data.js: formato e validação de backups
-- js/xlsx.js: leitura/escrita OOXML
+- style.css: interface responsiva
+- app.js: telas, eventos e fluxos
+- calc.js: funções financeiras puras
+- storage.js: IndexedDB
+- api.js: serviços externos
+- data.js: formato e validação de backups
+- xlsx.js: leitura/escrita OOXML
 - sw.js: cache offline
-- tests/: testes unitários e roteiro automatizado de navegador
+- calc.test.js e browser.cjs: testes unitários e roteiro automatizado de navegador
 
 ## Escopo futuro
 Google Sheets, compartilhamento e importação específica do Excel original não fazem parte da v1.0. Sem Firebase ou autenticação.
+
+## GitHub Pages
+Extraia o ZIP e envie todos os arquivos diretamente à raiz do repositório (sem uma pasta intermediária). Em Settings > Pages, selecione Deploy from a branch, main, / (root). Não envie backups pessoais ao repositório.

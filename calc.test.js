@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {future,monthly,compound,real,total,simulate} from './calc.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<.00001*Math.max(1,Math.abs(b)),a+' != '+b);
+const base={p:100000,a:1000,annual:12,inflation:5,tax:0,years:10,target:500000};
+test('juros efetivos',()=>near(future(100,0,monthly(12),12),112));
+test('juros zero',()=>near(future(100,10,0,12),220));
+test('IPCA composto',()=>near(compound([1,1]),2.01));
+test('crescimento real',()=>near(real(15,5),9.5238095));
+test('totais exclusão e zero',()=>{let x={person:'p',include:true,values:{a:{amount:10,rate:5},b:{amount:0,rate:1}}};assert.equal(total([x,{...x,include:false}],'a'),50);assert.equal(total([x],'b'),0);assert.equal(total([x],'c'),null)});
+test('aporte inverso',()=>{let r=simulate({...base,mode:'payment'}).result;near(simulate({...base,a:r,mode:'future'}).result,base.target)});
+test('prazo',()=>{let r=simulate({...base,mode:'time'}).result;assert.ok(future(base.p,base.a,monthly(12),r)>=base.target);assert.ok(future(base.p,base.a,monthly(12),r-1)<base.target)});
+test('renda',()=>near(simulate({...base,mode:'income'}).result,base.p*monthly(12)));
+test('retirada juro real zero',()=>near(simulate({...base,annual:5,mode:'withdraw'}).result,base.p/120));
+test('taxa inversa',()=>{let r=simulate({...base,mode:'rate'}).result;near(simulate({...base,annual:r,mode:'future'}).result,base.target)});
+test('inflação projeção',()=>{let r=simulate({...base,mode:'future'});near(r.real,r.result/1.05**10)});
+test('validação',()=>assert.throws(()=>simulate({...base,annual:-100,mode:'future'})));
