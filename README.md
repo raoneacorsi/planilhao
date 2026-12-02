@@ -1,0 +1,46 @@
+# Planilhão v1.0
+
+Controle patrimonial pessoal, em português. HTML, CSS e JavaScript puro, sem cadastro, servidor de aplicação ou bibliotecas externas. Não contém dados reais.
+
+## Executar no VS Code
+1. Extraia o ZIP e abra a pasta Planilhao no VS Code.
+2. Instale a extensão Live Server se necessário.
+3. Clique com o botão direito em index.html e escolha Open with Live Server.
+4. Use sempre o mesmo endereço e porta: IndexedDB é isolado por origem. Não abra por file://.
+5. Em Backup, carregue exemplos fictícios se desejar. Atenção: substitui os dados atuais.
+
+## Uso
+- Fontes: cadastre pessoas e contas/investimentos/bens. Desmarque Contabilizar para retirar a fonte de todos os totais, inclusive históricos. Arquivar mantém os registros; excluir apaga o histórico mediante confirmação. Para mudar a moeda de uma fonte com histórico, crie outra.
+- Planilha: selecione ano e pessoa, clique no mês desejado para editar. Vazio remove a observação; zero é válido. Totais somam apenas saldos registrados, sem carregar automaticamente o mês anterior.
+- Atualizar: escolha competência, copie registros anteriores quando necessário e edite saldos. Para ativos internacionais, a cotação é BRL por unidade da moeda (multiplique, não divida). As cotações de cada observação permanecem armazenadas.
+- Resumo: gráfico nominal e real (base no primeiro mês observado), distribuição e totais. Crescimento de patrimônio não é rentabilidade: inclui aportes e retiradas. Meses incompletos podem distorcer os resultados.
+- Inflação: consulta SGS série 433 do BCB, últimos 120 índices. Atualização automática diária ao abrir, e botão manual. O acumulado de 12 meses usa capitalização composta e exige 12 meses consecutivos. Índices mensais manuais prevalecem sobre a API; taxa manual anual substitui a hipótese do simulador, não o histórico.
+- Simulador: patrimônio futuro, tempo de meta, aporte, renda mensal, taxa necessária e retiradas. Capital inicial pode vir do patrimônio geral. Aportes no fim do mês, taxa anual efetiva, IR aproximado sobre juros positivos mensais, retiradas reais constantes até consumir capital. Meta e aportes nominais, valores futuros reais deflacionados. A taxa necessária é líquida; não é recomendação financeira. Salve e reabra cenários.
+- Backup: exporte JSON ou XLSX e importe para substituir integralmente o estado após confirmação. Não são backups criptografados. Guarde em local seguro.
+
+## XLSX próprio
+O arquivo é OOXML genuíno, com abas Pessoas, Fontes, Saldos, IPCA, Config, Cenarios e Historico. As primeiras seis são autoritativas; Historico é uma visão para consulta. Para editar no Excel, mantenha cabeçalhos, IDs, colunas, competência AAAA-MM como texto, números e formato XLSX. Não use fórmulas nas abas de dados. Importador aceita ZIP armazenado ou DEFLATE nos navegadores compatíveis. Não importa arbitrariamente planilhas de outros layouts; a compatibilidade com a planilha original fica para v2. A aba de histórico exporta números, não fórmulas. Não use XLS antigo.
+
+## Offline e privacidade
+Após a primeira abertura bem-sucedida em localhost ou HTTPS, o service worker armazena arquivos do aplicativo. IndexedDB guarda dados locais. Limpar dados do navegador, mudar perfil/origem ou usar modo privado pode apagar/isolar o histórico. Não há sincronização nem bloqueio de edição simultânea entre abas: use uma aba por vez. Não há autenticação ou criptografia própria. Apenas moeda/data e requisição pública de inflação saem do dispositivo; saldos nunca são enviados.
+Câmbio: Frankfurter v1, https://frankfurter.dev/v1/ (taxas de referência de dias úteis, não intradiárias; moedas suportadas pelo provedor). IPCA: https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/120?formato=json. APIs podem falhar por rede, CORS ou indisponibilidade; use entrada manual. A cotação histórica automática usa o fim da competência, não a data exata de um extrato.
+
+## Testes
+Com Node.js instalado: `npm test` (sem dependências). Testes financeiros: juros, aportes, prazo, inflação, retirada, renda, taxa, exclusão e validação.
+Teste navegador opcional: execute `npm install --no-save playwright`, `npx playwright install chromium`, inicie servidor na porta 8765 (por exemplo `python -m http.server 8765`) e execute `node tests/browser.cjs`. O script cria um arquivo XLSX de teste.
+Validação nesta entrega: 12 testes financeiros aprovados; sintaxe JS verificada; XLSX gerado lido com openpyxl, incluindo totais. O Chromium deste ambiente não tinha binário funcional, portanto o E2E, funcionamento offline no navegador e importação interativa ainda precisam ser executados localmente. APIs externas não foram testadas ao vivo devido à restrição de rede.
+
+## Organização
+- index.html: estrutura
+- css/style.css: interface responsiva
+- js/app.js: telas, eventos e fluxos
+- js/calc.js: funções financeiras puras
+- js/storage.js: IndexedDB
+- js/api.js: serviços externos
+- js/data.js: formato e validação de backups
+- js/xlsx.js: leitura/escrita OOXML
+- sw.js: cache offline
+- tests/: testes unitários e roteiro automatizado de navegador
+
+## Escopo futuro
+Google Sheets, compartilhamento e importação específica do Excel original não fazem parte da v1.0. Sem Firebase ou autenticação.
