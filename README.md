@@ -66,3 +66,12 @@ Testes realizados: 18 testes Node (12 financeiros, importação de modelo sinté
 - Simulador com 6 modalidades, campos adaptados, valores compartilhados entre modalidades e resultados automáticos. A taxa necessária é líquida; campos irrelevantes não interferem na validação.
 - Logo aprovado usado no cabeçalho, favicon e ícones PWA. Botão Instalar app usa convite nativo quando oferecido, ou instruções Android/iOS. Atualize pelo mesmo endereço HTTPS.
 - 22 testes Node aprovados (incluindo moeda por competência, validação legada e fallback IPCA simulado). APIs ao vivo e instalação PWA em aparelhos reais não validadas. Chromium indisponível neste ambiente; roteiro de navegador permanece incluído. Não altere as propriedades Apps Script.
+
+## v1.0.5
+- Planilha reúne os controles de atualização mensal; competência indica o mês afetado pela cópia e busca de cotações (todas as fontes ativas, como antes).
+- Linhas alternadas e totais destacados; navegação com seis botões uniformes.
+- IPCA manual mostra o acumulado automático quando não existe substituição manual. Salvar manual fixa o valor; Usar automático remove a substituição.
+- Nuvem e Backup reunidos; cofre bloqueado continua sem acesso às opções de dados.
+- Ícones maskable com fundo verde integral; Android pode exigir reinstalação do atalho (não limpar dados do site).
+- Sem alterações no servidor, armazenamento ou formato de dados. Exporte backup antes de atualizar.
+- 22 testes Node aprovados; roteiro Playwright atualizado, não executado por falta do pacote Playwright. Teste Android real pendente.

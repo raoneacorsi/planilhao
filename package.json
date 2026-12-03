@@ -1,1 +1,1 @@
-{"name":"planilhao","version":"1.0.4","type":"module","scripts":{"test":"node --test *.test.js"}}
+{"name":"planilhao","version":"1.0.5","type":"module","scripts":{"test":"node --test *.test.js"}}
