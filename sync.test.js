@@ -5,7 +5,7 @@ test('cliente: migração, sincronização, offline, conflito e bloqueio',async(
  const dir=await mkdtemp(join(tmpdir(),'planilhao-test-'));const oldFetch=globalThis.fetch;
  try{
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  for(const file of ['cloud.js','crypto-cloud.js','data.js','calc.js','xlsx.js'])await writeFile(join(dir,file),await readFile(new URL('./'+file,import.meta.url)));
+  for(const file of ['cloud.js','currency.js','crypto-cloud.js','data.js','calc.js','xlsx.js'])await writeFile(join(dir,file),await readFile(new URL('./'+file,import.meta.url)));
   await writeFile(join(dir,'storage.js'),"let record;export async function getRecord(){return structuredClone(record)}export async function putRecord(k,v){record=structuredClone(v)}export async function activateVault(v){record=structuredClone(v)}");
   const rem=new Map();globalThis.localStorage={getItem:k=>rem.get(k)||null,setItem:(k,v)=>rem.set(k,v),removeItem:k=>rem.delete(k)};
   const endpoint='https://script.google.com/macros/s/mock/exec',salt=random(),password='senha de teste bem longa',credentials=await derive(password,salt);let revision=0,blob=null,offline=false,token=null,revoked=false;

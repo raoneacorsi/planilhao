@@ -1,6 +1,6 @@
-import {derive,random,hash,seal,open} from './crypto-cloud.js?v=103';
-import {getRecord,putRecord,activateVault} from './storage.js?v=103';
-import {validate} from './data.js?v=103';
+import {derive,random,hash,seal,open} from './crypto-cloud.js?v=104';
+import {getRecord,putRecord,activateVault} from './storage.js?v=104';
+import {validate} from './data.js?v=104';
 const REM='planilhao-session-v1';
 export const validEndpoint=s=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(s);
 export async function rpc(endpoint,body){
