@@ -1,5 +1,5 @@
-import {workbook,readWorkbook} from './xlsx.js';
-import {value,total} from './calc.js';
+import {workbook,readWorkbook} from './xlsx.js?v=103';
+import {value,total} from './calc.js?v=103';
 export const empty=()=>({version:1,people:[],sources:[],ipca:{},manual:null,scenarios:[]});
 export const id=()=>crypto.randomUUID();
 export function validate(s){if(s?.version!==1||!Array.isArray(s.people)||!Array.isArray(s.sources)||!Array.isArray(s.scenarios)||!s.ipca||typeof s.ipca!=='object')throw Error('Formato de backup inválido');const ids=new Set();for(const p of s.people){if(typeof p.id!=='string'||typeof p.name!=='string'||!p.name.trim()||ids.has(p.id))throw Error('Pessoa inválida');ids.add(p.id)}const sources=new Set();for(const x of s.sources){if(typeof x.id!=='string'||sources.has(x.id)||!ids.has(x.person)||typeof x.name!=='string'||typeof x.currency!=='string'||!/^[A-Z]{3}$/.test(x.currency)||typeof x.include!=='boolean'||!x.values||typeof x.values!=='object')throw Error('Fonte inválida');sources.add(x.id);for(const [k,v] of Object.entries(x.values))if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)||!Number.isFinite(v.amount)||!Number.isFinite(v.rate)||v.rate<=0)throw Error('Saldo ou cotação inválidos')}for(const [k,v] of Object.entries(s.ipca))if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)||!Number.isFinite(v.value)||v.value<=-100)throw Error('IPCA inválido');if(s.manual!=null&&(!Number.isFinite(s.manual)||s.manual<=-100))throw Error('Inflação inválida');return s}

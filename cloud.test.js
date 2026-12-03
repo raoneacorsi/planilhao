@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {derive,random,hash,seal,open} from './crypto-cloud.js';
+import {importModelo,modelMonth,exportModelo} from './data.js';
+import {total} from './calc.js';
+test('PBKDF2 separa autenticação de criptografia',async()=>{let salt=random(),a=await derive('uma senha longa exclusiva',salt),b=await derive('uma senha longa exclusiva',salt);assert.deepEqual(a,b);assert.notEqual(a.auth,a.key);assert.equal((await hash(a.auth)).length,64)});
+test('AES-GCM protege dados e rejeita adulteração',async()=>{let key=random(),s={secret:123},a=await seal(s,key),b=await seal(s,key);assert.notEqual(a,b);assert.deepEqual(await open(a,key),s);await assert.rejects(open(a,random()));let [iv,c]=a.split('.');await assert.rejects(open(iv+'.'+(c[0]==='A'?'B':'A')+c.slice(1),key))});
+test('modelo dinâmico e datas antigas',()=>{let rows=[['NOME','INVEST','05DEZ24','16JANE25'],['DOLAR','WISE',5.9,6.05],['A','Conta',10,0],['','Moto',100,null],['TOTAL','',10,0],['B','Conta',20,30],['TOTAL','',20,30],['TOTAL TOTAL','',30,30]];rows.forEach((r,i)=>r.row=i+1);rows[4].formulas={2:'SUM(C3:C3)'};rows[6].formulas={2:'SUM(C6:C6)'};let s=importModelo({x:rows});assert.equal(s.people.length,2);assert.equal(s.sources.length,3);assert.equal(total(s.sources,'2024-12'),30);assert.equal(total(s.sources,'2025-01'),30);assert.equal(s.sources[1].values['2025-01'],undefined);assert.equal(s.modelRates['2024-12'],5.9);assert.equal(modelMonth('10MARÇ25'),'2025-03');assert.ok(exportModelo(s).size>100)});
